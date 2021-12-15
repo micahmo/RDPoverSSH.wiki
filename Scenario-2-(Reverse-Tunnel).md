@@ -2,7 +2,7 @@
 
 This mode uses an SSH reverse tunnel, in which Machine B initiates the connection to Machine A, after which connections can travel over a port mapped from Machine A to another port on Machine B.
 
-**Machine A (Connection Source, SSH Server)**
+### Machine A (Connection Source, SSH Server)
 
 Start by configuring your router to forward a public port to port 22 on Machine A. This process will look very different depending on your router and is beyond the scope of this document. The following examples will use port 443 (see [Public Port Selection](https://github.com/micahmo/RDPoverSSH#public-port-selection)), but any public port may be used.
 
@@ -18,7 +18,7 @@ As in scenario 1, we will need two values from Machine A.
  - The SSH server private key, which can be obtained by pressing this icon: ![image](https://user-images.githubusercontent.com/7417301/146196089-29bf92b0-f653-4db2-a211-be6c3f1ee833.png)
  - The machine's public IP address. If you don't already know the public IP (or have a domain name), use this icon to copy the public IP to the clipboard: ![image](https://user-images.githubusercontent.com/7417301/146196126-e12faafd-435c-4336-a6ed-f3bd31eac1ec.png)
 
-**Machine B (Connection Target, SSH Client)**
+### Machine B (Connection Target, SSH Client)
 
 On Machine B, configure the Connection to point to the local computer and the Tunnel to point to the remote computer.
 * In the "Destination Port" field, choose the port that you want the remote computer to connect to on the local computer. We will use 3389 (RDP).
