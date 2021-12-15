@@ -2,7 +2,7 @@
 
 ### Machine B (Connection Target, SSH Server)
 
-Start by configuring your router to forward a public port to port 22 on Machine B. This process will look very different depending on your router and is beyond the scope of this document. The following examples will use port 443 (see [Public Port Selection](https://github.com/micahmo/RDPoverSSH#public-port-selection)), but any public port may be used.
+Start by configuring your router to forward a public port to port 22 on Machine B. This process will look very different depending on your router and is beyond the scope of this document. The following examples will use port 443 (see [Public Port Selection](https://github.com/micahmo/RDPoverSSH/wiki/Misc#public-port-selection)), but any public port may be used.
 
 Configure both the Connection and Tunnel to point to the local computer. Wait for the tunnel status to become good, as indicated by a green checkmark. (If there is any error with the tunnel, it will be indicated by a red X. Hover to see the error details.)
 
