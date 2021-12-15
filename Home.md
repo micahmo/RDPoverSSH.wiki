@@ -6,5 +6,6 @@ Read the scenario descriptions to determine which is most applicable. Note that 
    1. You will have to copy the SSH server private key to the SSH client.
    2. In case of a reverse tunnel, you will have copy the server local tunnel port to the client.
 
-Scenario 1 (Normal Tunnel)
+[Scenario 1 (Normal Tunnel)](https://github.com/micahmo/RDPoverSSH/wiki/Scenario-1-(Normal-Tunnel))
 
+[Scenario 2 (Reverse Tunnel)](https://github.com/micahmo/RDPoverSSH/wiki/Scenario-2-(Reverse-Tunnel))
