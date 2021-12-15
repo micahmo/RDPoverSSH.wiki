@@ -1,6 +1,6 @@
 > Use this mode if you want to connect from Machine A to B, and you have permissions configure port forwarding on Machine B's network.
 
-**Machine B (Connection Target, SSH Server)**
+### Machine B (Connection Target, SSH Server)
 
 Start by configuring your router to forward a public port to port 22 on Machine B. This process will look very different depending on your router and is beyond the scope of this document. The following examples will use port 443 (see [Public Port Selection](https://github.com/micahmo/RDPoverSSH#public-port-selection)), but any public port may be used.
 
@@ -12,7 +12,7 @@ After configuring Machine B, we will need to obtain two values to use on Machine
  - The SSH server private key, which can be obtained by pressing this icon: ![image](https://user-images.githubusercontent.com/7417301/146196089-29bf92b0-f653-4db2-a211-be6c3f1ee833.png)
  - The machine's public IP address. If you don't already know the public IP (or have a domain name), use this icon to copy the public IP to the clipboard: ![image](https://user-images.githubusercontent.com/7417301/146196126-e12faafd-435c-4336-a6ed-f3bd31eac1ec.png)
 
-**Machine A (Connection Source, SSH Client)**
+### Machine A (Connection Source, SSH Client)
 
 On Machine A, configure both the Connection and Tunnel to point to the remote computer.
 * In the "Destination Port" field, choose the port that you want to connect to on Machine B. There are a few default ports, but any port may be selected. We will use 3389 for RDP.
