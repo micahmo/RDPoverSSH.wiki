@@ -8,11 +8,11 @@ Start by configuring your router to forward a public port to port 22 on Machine 
 
 On Machine A, configure the Connection to point to the remote computer and the Tunnel to point to the local computer. Again, we will choose 3389 (RDP) as the Destination Port.
 
-> A random, available local port will selected for the reverse tunnel (in this example, 52885). It is not recommended to change this.
+> A random, available local port will selected for the reverse tunnel (in this example, 50579).
 
 > Until we have configured Machine B, it is normal to see a Warning icon. This indicates that the SSH server has been started, but no machine has established a reverse tunnel yet.
 
-![image](https://user-images.githubusercontent.com/7417301/146198095-99aed5ee-d4a7-4061-a450-a3495aa95044.png)
+![image](https://user-images.githubusercontent.com/7417301/240734892-10b5cf31-5cbb-4212-a245-fd0f5f4758d3.png)
 
 As in scenario 1, we will need two values from Machine A.
  - The SSH server private key, which can be obtained by pressing this icon: ![image](https://user-images.githubusercontent.com/7417301/146196089-29bf92b0-f653-4db2-a211-be6c3f1ee833.png)
@@ -22,16 +22,14 @@ As in scenario 1, we will need two values from Machine A.
 
 On Machine B, configure the Connection to point to the local computer and the Tunnel to point to the remote computer.
 * In the "Destination Port" field, choose the port that you want the remote computer to connect to on the local computer. We will use 3389 (RDP).
-* In the "Tunnel IP address or name" field, enter the public IP address of Machine A as obtained previously.
+* In the "Tunnel IP address or name" field, enter the public IP address or name of Machine A as obtained previously.
 * In the "Tunnel Port" field, enter the public port that was previously mapped to Machine A's port 22.
-* In the next field, enter the tunnel local port that was automatically selected on Machine A (in this example, 52885).
+* In the next field, enter the tunnel local port that was automatically selected on Machine A (in this example, 50579).
 * Finally, click the following icon and enter the SSH server private key from Machine A as obtained previously. ![image](https://user-images.githubusercontent.com/7417301/146196089-29bf92b0-f653-4db2-a211-be6c3f1ee833.png)
 
-![image](https://user-images.githubusercontent.com/7417301/146200622-83c29e0f-2ff8-4a31-9f74-3d35e67e6cc4.png)
+![image](https://user-images.githubusercontent.com/7417301/240735591-f28a343a-d8fd-4068-805d-ed517815d4e0.png)
 
 
 If the tunnel is established successfully, there should be a green checkmark on Machine B. If so, the tunnel status on Machine A should also have updated from the yellow warning sign to a green checkmark.
-
-![image](https://user-images.githubusercontent.com/7417301/146201134-5055c165-fb09-4b64-9844-8405508c907f.png)
 
 If there are any tunnel errors, they will be indicated by a red X. Click the X to obtain further details about the tunnel error. These will be standard SSH errors, so searching for the error text should give a good clue as to the cause.
