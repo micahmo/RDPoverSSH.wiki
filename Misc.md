@@ -1,11 +1,10 @@
 Once you have finished configuring your connections, you can do some of the following:
  - Enter connection names. This allows you to use the filtering feature to see a subset of your connections.
  - Collapse the settings section. This condenses the UI and shows only the most important connection information at a glance.
- - Create RDP profiles. If the Connection Port is 3389, the Connect button will show a dropdown from which you can create custom profiles for the connection.
+ - Create RDP profiles. The Connect button will show a dropdown from which you can create custom profiles for the connection.
+ - There is also the option to open the port mapping in a browser. For all other uses, you may copy the mapped address (`localhost:port`).
 
-![image](https://user-images.githubusercontent.com/7417301/146201625-70ee19d6-acfa-46a3-8264-5f75b9fa7b45.png)
-
-> For connection ports other than 3389 (RDP), the default behvior of the Connect button is to open the browser. However, the port mapping may be utilized by other applications.
+![image](https://github.com/micahmo/RDPoverSSH/assets/7417301/e1cb8c0d-ab2b-427d-9303-da884aafa3d3)
 
 > Note that the app does not need to stay open in order to maintain the connections.
 
