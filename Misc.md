@@ -20,3 +20,29 @@ That said, you may already be hosting other web services on your public port 443
 You can configure it to handle all requests on 443. It will do packet inspection and route HTTP packets to port 443 your web service while routing SSH packets to port 22 of your SSH server.
 
 It sits behind your port 443 and receives all traffic on that port. It then routes based on packet type. For HTTP(S) packets, it can route to your web server (e.g., nginx) and for SSH packets, it can route to your SSH server. Configuring sslh is beyond the scope of this document.
+
+### Hub Model
+
+A tunnel works great when connecting from one machine to another. But what about when you have muliple local machines that you want to connect to a remote machine over a reverse tunnel? Since there is only one local entrypoint, you can use that machine as a sort of hub. Other local machines can connect directly to the port opened by the reverse tunnel on the "hub", just how the hub would connect to "itself" via the same port on its `localhost`.
+
+Similarly, you may have multiple remote machines on their own network that you want to connect to. Rather than having each one establish a reverse tunnel to your local hub, you can use one remote machine as a hub of its own. For each additional remote machine, the remote hub can establish one direct connection and one reverse tunnel (back to the local hub) on the port used by the direct connection.
+
+Combining these principles, we can set up a nice topology that allows any number of local machines to connect to any number of remotes over a reverse tunnel.
+
+> This diagram ignores tunnel ports and only references connection ports; the ports other than 3389 represent auto-generated ones.
+
+``` mermaid
+graph LR
+    RMA["Remote Machine A (RMA)\n← 3389"]
+    RMB["Remote Machine B (RMB)\n← 3389"]
+    LMA["Local Machine A (LMA)\n→ LMH:2000 (RMH)\n→ LMH:2001 (RMA)\n→ LMH:2002 (RMB)"]
+    LMB["Local Machine B (LMB)\n→ LMH:2000 (RMH)\n→ LMH:2001 (RMA)\n→ LMH:2002 (RMB)"]
+    LMH["Local Machine (Hub) (LMH)\n← 2000 → RMH:3389\n← 2001 → RMH:1001 (RMA)\n← 2002 → RMH:1002 (RMB)"]
+    RMH["Remote Machine (Hub) (RMH)\n→ 1001 → RMA\n→ 1002 → RMB\n← 3389 (self) → 2000\n← localhost:1001 → 2001\n← localhost:1002 → 2002"]
+
+    LMA --> LMH
+    LMB --> LMH
+    LMH --> RMH
+    RMH --> RMA
+    RMH --> RMB
+```
